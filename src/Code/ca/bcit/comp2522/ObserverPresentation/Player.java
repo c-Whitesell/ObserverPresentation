@@ -10,7 +10,6 @@ public class Player implements Subject{
 
 
     private int currentHealth;
-    private int healthChange;
     private int lastChange;
 
 
@@ -45,12 +44,17 @@ public class Player implements Subject{
     @Override
     public void attach(Observer o)
     {
+        if(observers.contains(o))
+        {
+            throw new IllegalArgumentException("Duplicate Observer");
+        }
 
+        observers.add(o);
     }
 
     @Override
     public void detach(Observer o)
     {
-
+        observers.remove(o);
     }
 }
