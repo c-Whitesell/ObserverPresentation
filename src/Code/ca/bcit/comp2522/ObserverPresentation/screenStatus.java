@@ -8,11 +8,11 @@ public class screenStatus implements Observer{
     {
         if(change > 0)
         {
-            System.out.println("You healed " + change + " amount");
+            System.out.println("You healed " + change + " HP");
         }
         else if(change < 0)
         {
-            System.out.println("You took " + change + " damage");
+            System.out.println("You took " + -change + " damage");
         }
 
         if(currentHealth == 0)

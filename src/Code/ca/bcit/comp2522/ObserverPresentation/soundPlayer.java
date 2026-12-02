@@ -1,6 +1,6 @@
 package ca.bcit.comp2522.ObserverPresentation;
 
-public class SoundPlayer implements Observer {
+public class soundPlayer implements Observer {
 
 
     @Override
