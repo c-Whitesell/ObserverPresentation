@@ -5,6 +5,7 @@ import java.util.ArrayList;
 
 public class Player implements Subject{
     private static final int MAX_HEALTH = 100;
+    private static final int MIN_HEALTH = 0;
 
     private final List<Observer> observers;
 
@@ -23,28 +24,37 @@ public class Player implements Subject{
 
     public void takeDamage(int amount)
     {
-        if(validateDamage(amount))
+        validateDamage(amount);
+
+        if(currentHealth > amount)
         {
             currentHealth -= amount;
-            lastChange -= amount;
-            notifyOb();
+            lastChange = -1 * amount;
         }
+        else
+        {
+            lastChange = -1 * currentHealth;
+            currentHealth = MIN_HEALTH;
+        }
+        notifyOb();
+
     }
 
     public void heal(int amount)
     {
-        if(validateHeal(amount))
+        validateHeal(amount);
+        if(currentHealth + amount < MAX_HEALTH)
         {
-            if(currentHealth + amount < MAX_HEALTH) {
-                currentHealth += amount;
-                lastChange += amount;
-            }
-            else
-            {
-                currentHealth = MAX_HEALTH;
-            }
-            notifyOb();
+            currentHealth += amount;
+            lastChange = amount;
         }
+        else
+        {
+            lastChange = (MAX_HEALTH - currentHealth);
+            currentHealth = MAX_HEALTH;
+        }
+        notifyOb();
+
     }
 
 
@@ -75,22 +85,22 @@ public class Player implements Subject{
         observers.remove(o);
     }
 
-    private boolean validateDamage(int amount)
+    private void validateDamage(int amount)
     {
        if(amount < 0 )
        {
            throw new IllegalArgumentException("Invalid Damage");
        }
-       return true;
+
     }
 
-    private boolean validateHeal(int amount)
+    private void validateHeal(int amount)
     {
         if(amount < 0)
         {
             throw new IllegalArgumentException("Invalid Healing");
         }
-        return true;
+
     }
 
 }
