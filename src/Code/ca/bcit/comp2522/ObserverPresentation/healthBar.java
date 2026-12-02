@@ -5,6 +5,6 @@ public class healthBar implements Observer{
     @Override
     public void update(int currentHealth, int maxHealth, int change)
     {
-
+        System.out.println("[HeathBar]" + "Health " + currentHealth + "/" + maxHealth);
     }
 }

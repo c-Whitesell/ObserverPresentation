@@ -24,16 +24,16 @@ public class Player implements Subject{
 
     public void takeDamage(int amount)
     {
-        validateDamage(amount);
+        validateAmount(amount);
 
         if(currentHealth > amount)
         {
             currentHealth -= amount;
-            lastChange = -1 * amount;
+            lastChange = -amount;
         }
         else
         {
-            lastChange = -1 * currentHealth;
+            lastChange = -currentHealth;
             currentHealth = MIN_HEALTH;
         }
         notifyOb();
@@ -42,7 +42,7 @@ public class Player implements Subject{
 
     public void heal(int amount)
     {
-        validateHeal(amount);
+        validateAmount(amount);
         if(currentHealth + amount < MAX_HEALTH)
         {
             currentHealth += amount;
@@ -85,21 +85,12 @@ public class Player implements Subject{
         observers.remove(o);
     }
 
-    private void validateDamage(int amount)
+    private void validateAmount(int amount)
     {
        if(amount < 0 )
        {
-           throw new IllegalArgumentException("Invalid Damage");
+           throw new IllegalArgumentException("Invalid Amount");
        }
-
-    }
-
-    private void validateHeal(int amount)
-    {
-        if(amount < 0)
-        {
-            throw new IllegalArgumentException("Invalid Healing");
-        }
 
     }
 
